@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  airflow:
+    image: apache/airflow:2.9.3
+    container_name: airflow_apriori
+    restart: always
+    environment:
+      # Usamos el ejecutor secuencial (simple, perfecto para proyecto individual)
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    volumes:
+      # DAGs de tu proyecto
+      - ./dags:/opt/airflow/dags
+      # Logs de Airflow
+      - ./logs:/opt/airflow/logs
+      # Plugins (si algún día los usas)
+      - ./plugins:/opt/airflow/plugins
+      # Tus scripts y datos del proyecto
+      - ./scripts:/opt/airflow/scripts
+      - ./data:/opt/airflow/data
+      - ./results:/opt/airflow/results
+    ports:
+      - "8085:8080"
+    command: >
+      bash -c "airflow db migrate &&
+               airflow standalone"
