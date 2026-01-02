@@ -7,7 +7,7 @@ import sys
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-# ====== Ajustar ruta para importar scripts/ ======
+
 CURRENT_DIR = os.path.dirname(__file__)
 PROJECT_ROOT = os.path.dirname(CURRENT_DIR)
 SCRIPTS_DIR = os.path.join(PROJECT_ROOT, "scripts")
@@ -28,8 +28,8 @@ default_args = {
 }
 
 with DAG(
-    dag_id="market_basket_dag",   # 👈 nombre que verás en la UI
-    description="Mini data mining pipeline with Apriori (market basket analysis)",
+    dag_id="market_basket_dag",   # nombre que será visto en la UI
+    description=" data mining pipeline with Apriori (market basket analysis)",
     default_args=default_args,
     start_date=datetime(2024, 1, 1),
     schedule_interval="@daily",

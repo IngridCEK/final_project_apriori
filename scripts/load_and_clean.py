@@ -36,9 +36,9 @@ def load_and_clean_transactions(
     with open(cleaned_path, "w", encoding="utf-8") as f:
         json.dump(transactions, f, ensure_ascii=False, indent=2)
 
-    print(f"✅ Saved cleaned transactions to {cleaned_path}")
+    print(f" Saved cleaned transactions to {cleaned_path}")
 
 
 if __name__ == "__main__":
-    # prueba rápida local
+    # prueba local
     load_and_clean_transactions()

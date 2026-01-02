@@ -87,7 +87,7 @@ def run_apriori(
     """
     print("[DEBUG] Empezando run_apriori...")
 
-    # 1) Leer transacciones limpias
+    #  Leer transacciones limpias
     cleaned_path = os.path.join(PROCESSED_DIR, cleaned_filename)
     print(f"[DEBUG] cleaned_path = {cleaned_path}")
 
@@ -102,7 +102,7 @@ def run_apriori(
     if n_transactions == 0:
         raise ValueError("No hay transacciones en el archivo limpio.")
 
-    # 2) Itemsets de tamaño 1
+    # Itemsets de tamaño 1
     item_counts = defaultdict(int)
     for t in transactions:
         for item in set(t):
@@ -120,7 +120,7 @@ def run_apriori(
     current_frequent_itemsets = L1
     k = 2
 
-    # 3) Expandir a tamaños k=2,3,... mientras siga habiendo itemsets frecuentes
+    # Expandir a tamaños k=2,3,... mientras siga habiendo itemsets frecuentes
     while current_frequent_itemsets:
         print(f"[DEBUG] Generando candidatos de tamaño k={k}")
         candidates_k = _get_candidate_itemsets(current_frequent_itemsets, k)
@@ -140,7 +140,7 @@ def run_apriori(
 
     print(f"[DEBUG] Total itemsets frecuentes encontrados: {len(all_frequent_itemsets)}")
 
-    # 4) Guardar itemsets frecuentes en CSV
+    # Guardar itemsets frecuentes en CSV
     itemsets_path = os.path.join(RESULTS_DIR, itemsets_out)
     with open(itemsets_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -148,9 +148,9 @@ def run_apriori(
         for itemset, sup in all_frequent_itemsets.items():
             writer.writerow([";".join(sorted(itemset)), sup])
 
-    print(f"✅ Saved frequent itemsets to {itemsets_path}")
+    print(f"Saved frequent itemsets to {itemsets_path}")
 
-    # 5) Generar reglas de asociación
+    # Generar reglas de asociación
     def support(itemset):
         return all_frequent_itemsets.get(itemset, 0.0)
 
@@ -183,7 +183,7 @@ def run_apriori(
 
     print(f"[DEBUG] Número de reglas generadas = {len(rules)}")
 
-    # 6) Guardar reglas en CSV
+    # Guardar en CSV
     rules_path = os.path.join(RESULTS_DIR, rules_out)
     with open(rules_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -201,5 +201,5 @@ def run_apriori(
 
 
 if __name__ == "__main__":
-    # Prueba rápida local
+    # Prueba local
     run_apriori()

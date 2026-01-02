@@ -5,10 +5,10 @@ Eggs,0.35
 Sugar,0.45
 Coffee,0.425
 Bread;Milk,0.55
-Bread;Eggs,0.2
 Eggs;Milk,0.325
-Milk;Sugar,0.4
+Bread;Eggs,0.2
 Bread;Sugar,0.225
+Milk;Sugar,0.4
 Bread;Coffee,0.2
 Coffee;Milk,0.375
 Coffee;Sugar,0.225
